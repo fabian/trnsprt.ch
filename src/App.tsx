@@ -3,6 +3,7 @@ import Layout from './components/Layout';
 import ConnectionsPage from './pages/ConnectionsPage';
 import NotFoundPage from './pages/NotFoundPage';
 import StationboardPage from './pages/StationboardPage';
+import TripPage from './pages/TripPage';
 
 export default function App() {
     return (
@@ -19,6 +20,8 @@ export default function App() {
                 <Route path="/from/:from/at/:at" element={<ConnectionsPage />} />
                 <Route path="/from/:from" element={<ConnectionsPage />} />
                 <Route path="/s" element={<StationboardPage />} />
+                <Route path="/t" element={<TripPage />} />
+                <Route path="/t/:id" element={<TripPage />} />
                 <Route path="*" element={<NotFoundPage />} />
             </Routes>
         </Layout>

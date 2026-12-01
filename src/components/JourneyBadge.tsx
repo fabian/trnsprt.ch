@@ -1,8 +1,29 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import type { TripRef } from '../api/types';
+import { tripPath } from '../lib/routes';
 
-export default function JourneyBadge({ bg, fg, children }: { bg?: string; fg?: string; children: ReactNode }) {
+export default function JourneyBadge({
+    bg,
+    fg,
+    trip,
+    children,
+}: {
+    bg?: string;
+    fg?: string;
+    trip?: TripRef;
+    children: ReactNode;
+}) {
+    const style = { backgroundColor: bg || '#ddd', color: fg || '#555' };
+    if (trip) {
+        return (
+            <Link to={tripPath(trip)} className="journey-line" style={style}>
+                {children}
+            </Link>
+        );
+    }
     return (
-        <span className="journey-line" style={{ backgroundColor: bg || '#ddd', color: fg || '#555' }}>
+        <span className="journey-line" style={style}>
             {children}
         </span>
     );

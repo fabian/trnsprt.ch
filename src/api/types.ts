@@ -36,13 +36,24 @@ export interface StopPoint {
     prognosis: Prognosis;
 }
 
+export interface TripRef {
+    id: string;
+    date: string;
+}
+
 export interface Journey {
     name?: string;
     number?: string;
     category: string;
+    subcategory?: string | null;
+    categoryCode?: number | null;
     operator?: string;
+    to?: string;
+    passList?: StopPoint[];
     capacity1st?: number | null;
     capacity2nd?: number | null;
+    trip?: TripRef;
+    cancelled?: boolean;
     bg?: string;
     fg?: string;
 }
@@ -74,8 +85,12 @@ export interface StationboardEntry {
     to: string;
     name: string;
     category: string;
+    subcategory?: string | null;
+    categoryCode?: number | null;
     number: string;
     operator?: string;
+    passList?: StopPoint[];
+    trip?: TripRef;
     bg?: string;
     fg?: string;
 }
@@ -83,6 +98,71 @@ export interface StationboardEntry {
 export interface StationboardResponse {
     station: Station | null;
     stationboard: StationboardEntry[];
+}
+
+export interface TripResponse {
+    trips: Journey[];
+}
+
+export type CoachType =
+    | 'coach'
+    | 'family'
+    | 'restaurant'
+    | 'couchette'
+    | 'sleeper'
+    | 'baggage'
+    | 'locomotive'
+    | 'parked'
+    | 'other';
+
+export type CoachOffer =
+    | 'wheelchair'
+    | 'business'
+    | 'family'
+    | 'stroller'
+    | 'lowFloor'
+    | 'bicycle'
+    | 'bicycleReservation';
+
+export interface FormationCoach {
+    position: number;
+    sector: string | null;
+    number: string | null;
+    type: CoachType;
+    classes: number[];
+    offers: CoachOffer[];
+    closed: boolean;
+    unattended: boolean;
+    groupsBoarding: boolean;
+    groupsInTransit: boolean;
+    noPassageAhead: boolean;
+    noPassageBehind: boolean;
+}
+
+export interface FormationDestination {
+    id: string | null;
+    name: string | null;
+    fromPosition: number;
+    toPosition: number;
+}
+
+export interface FormationStop {
+    station: Station;
+    arrival: string | null;
+    departure: string | null;
+    platform: string | null;
+    coaches: FormationCoach[];
+    destinations?: FormationDestination[];
+}
+
+export type FormationStatus = 'available' | 'pending' | 'none' | 'unsupported' | 'unknown';
+
+export interface FormationResponse {
+    status: FormationStatus;
+    trip: TripRef;
+    updated: string | null;
+    availableFrom: string | null;
+    stops: FormationStop[];
 }
 
 export interface ConnectionsQuery {

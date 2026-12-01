@@ -28,7 +28,7 @@ function SectionRows({ section, expanded }: { section: Section; expanded: boolea
             </tr>
             <tr className="section" style={hidden}>
                 <td style={{ borderTop: 0, padding: '4px 8px' }}>
-                    <JourneyBadge bg={section.journey?.bg} fg={section.journey?.fg}>
+                    <JourneyBadge bg={section.journey?.bg} fg={section.journey?.fg} trip={section.journey?.trip}>
                         {section.journey ? (
                             <>
                                 {section.journey.category} {section.journey.number}

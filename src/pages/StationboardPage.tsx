@@ -126,7 +126,7 @@ export default function StationboardPage() {
                                     <td>
                                         {journey.to}
                                         <br />
-                                        <JourneyBadge bg={journey.bg} fg={journey.fg}>
+                                        <JourneyBadge bg={journey.bg} fg={journey.fg} trip={journey.trip}>
                                             {journey.category} {journey.number}
                                         </JourneyBadge>
                                     </td>

@@ -97,6 +97,185 @@ input[type='datetime-local'].form-control {
     padding: 6px 12px;
 }
 
+a.journey-line:hover,
+a.journey-line:focus {
+    text-decoration: none;
+}
+
+.table.trip {
+    table-layout: fixed;
+}
+
+.table.trip tr.expandable {
+    cursor: pointer;
+}
+
+.formation-top {
+    margin: 5px 0 15px;
+}
+
+.formation-strip {
+    display: flex;
+    align-items: stretch;
+    overflow-x: auto;
+    padding: 2px 0 4px;
+}
+
+.sector-group {
+    display: flex;
+    flex-direction: column;
+    margin-right: 8px;
+    margin-bottom: 6px;
+}
+
+.sector-group:last-child {
+    margin-right: 0;
+}
+
+.sector-label {
+    text-align: center;
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+    color: #555;
+    border-bottom: 1px solid #bbb;
+    margin-bottom: 3px;
+    padding: 0 4px;
+}
+
+.sector-coaches {
+    display: flex;
+    flex: 1 1 auto;
+}
+
+.coach {
+    flex: 0 0 auto;
+    width: 64px;
+    min-width: 64px;
+    min-height: 36px;
+    margin-right: 3px;
+    border: 1px solid #999;
+    border-radius: 2px;
+    background: #fff;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.35;
+    padding: 4px;
+}
+
+.train-front {
+    flex: 0 0 auto;
+    align-self: center;
+    margin-right: 6px;
+    color: #555;
+}
+
+.train-front svg {
+    width: 16px;
+    height: 16px;
+    vertical-align: -2px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.coach-front {
+    border-radius: 16px 2px 2px 16px;
+}
+
+.coach-rear {
+    border-radius: 2px 16px 16px 2px;
+}
+
+.coach-front.coach-rear {
+    border-radius: 16px;
+}
+
+.coach.no-passage {
+    border-right: 3px solid #383a3d;
+}
+
+.coach.closed {
+    opacity: 0.4;
+    text-decoration: line-through;
+}
+
+.coach-locomotive {
+    background: #555;
+    border-color: #555;
+    color: #fff;
+}
+
+.coach-restaurant {
+    background: #f2dede;
+    border-color: #a20d0d;
+}
+
+.coach-family {
+    background: #d9edf7;
+    border-color: #31708f;
+}
+
+.coach-couchette,
+.coach-sleeper {
+    background: #dff0d8;
+    border-color: #3c763d;
+}
+
+.coach-baggage,
+.coach-parked {
+    background: #e8e8e8;
+}
+
+.coach-number {
+    display: block;
+    font-weight: bold;
+}
+
+.coach-classes {
+    display: block;
+    white-space: nowrap;
+    margin-top: 2px;
+}
+
+.coach-class {
+    display: inline-block;
+    min-width: 15px;
+    margin: 0 2px;
+    border-radius: 2px;
+    font-weight: bold;
+    background: #9e9e9e;
+    color: #fff;
+}
+
+.coach-offers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px 5px;
+    margin-top: 4px;
+}
+
+.sbb-picto {
+    height: 13px;
+    vertical-align: -2px;
+}
+
+.formation-stop {
+    margin-bottom: 12px;
+}
+
+.formation-destinations {
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.formation-legend {
+    font-size: 12px;
+}
+
 @media (max-width: 767px) {
     body {
         padding-bottom: 30px;

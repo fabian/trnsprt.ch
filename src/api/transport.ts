@@ -1,4 +1,11 @@
-import type { ConnectionsQuery, ConnectionsResponse, LocationsResponse, StationboardResponse } from './types';
+import type {
+    ConnectionsQuery,
+    ConnectionsResponse,
+    FormationResponse,
+    LocationsResponse,
+    StationboardResponse,
+    TripResponse,
+} from './types';
 
 const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined) ?? 'https://transport.opendata.ch/v1';
 
@@ -54,4 +61,18 @@ export function stationboard(
     signal?: AbortSignal,
 ): Promise<StationboardResponse> {
     return request<StationboardResponse>('stationboard', params, signal);
+}
+
+export function trip(
+    params: { id?: string; number?: string; date?: string },
+    signal?: AbortSignal,
+): Promise<TripResponse> {
+    return request<TripResponse>('trip', params, signal);
+}
+
+export function formation(
+    params: { id: string; date?: string },
+    signal?: AbortSignal,
+): Promise<FormationResponse> {
+    return request<FormationResponse>('formation', params, signal);
 }

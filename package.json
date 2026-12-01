@@ -10,6 +10,7 @@
         "update-colors": "node scripts/update-agency-colors.mjs"
     },
     "dependencies": {
+        "@sbb-esta/icons": "^1.8.1",
         "bootstrap": "^3.4.1",
         "mapbox-gl": "^3.36.0",
         "react": "^19.3.1",

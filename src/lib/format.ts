@@ -1,6 +1,6 @@
 // The API returns Swiss local times with a numeric offset ("2026-12-01T18:31:00+0100");
 // Date does not parse "+0100" in every browser, so normalize to "+01:00".
-function parseApiDate(value: string): Date {
+export function parseApiDate(value: string): Date {
     return new Date(value.replace(/([+-]\d{2})(\d{2})$/, '$1:$2'));
 }
 
@@ -23,6 +23,13 @@ const dateTimeFormatter = new Intl.DateTimeFormat('en-GB', {
     hour12: false,
 });
 
+const dateFormatter = new Intl.DateTimeFormat('de-CH', {
+    timeZone: TIME_ZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+});
+
 function formatInZurich(date: Date): string {
     const parts = Object.fromEntries(
         dateTimeFormatter.formatToParts(date).map((p) => [p.type, p.value]),
@@ -39,6 +46,17 @@ export function formatTime(value: string | null): string {
 export function formatDateTime(value: string | null): string {
     if (!value) return '';
     return formatInZurich(parseApiDate(value));
+}
+
+export function formatDate(value: string | null): string {
+    if (!value) return '';
+    const date = value.length === 10 ? value + 'T12:00:00+0100' : value;
+    return dateFormatter.format(parseApiDate(date));
+}
+
+export function formatDateTimeDisplay(value: string | null): string {
+    if (!value) return '';
+    return `${formatDate(value)} ${formatTime(value)}`;
 }
 
 // Current Zurich wall time in API datetime format ("YYYY-MM-DD HH:mm")
