@@ -1,5 +1,3 @@
-/cache/
-/vendor/
-.phpunit.result.cache
-/web/components/
+node_modules/
+dist/
 /keys/

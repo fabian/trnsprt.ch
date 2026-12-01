@@ -6,41 +6,49 @@ on:
   pull_request:
 
 env:
+  SSH_USER: farnswor
+  SSH_HOST: farnsworth.ch
   SSH_HOST_KEY: farnsworth.ch ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMj9AA28RF+rjoDPchzs5etxDkwe7Bocn5f4NJRVC0DU
+  DEPLOY_PATH: /home/farnswor/public_html/trnsprt.ch/
 
 permissions:
   contents: read
+
+concurrency:
+  group: deploy
 
 jobs:
   build:
 
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://trnsprt.ch
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v6
 
-    - name: Install PHP
-      uses: shivammathur/setup-php@v2
+    - name: Install Node
+      uses: actions/setup-node@v4
       with:
-        php-version: '8.4'
-        tools: composer:v2
+        node-version: 24
+        cache: npm
 
     - name: Install dependencies
-      run: composer install --prefer-dist --no-progress
+      run: npm ci
 
-    - name: Run tests
-      run: vendor/bin/phpunit
+    - name: Type-check and build
+      run: npm run build
 
     - name: Deploy via SSH
       if: github.event_name == 'push'
+      shell: bash
       run: |
-        eval $(ssh-agent -s)
+        eval "$(ssh-agent -s)"
         mkdir -p ~/.ssh
-        echo "${{ env.SSH_HOST_KEY }}" >> ~/.ssh/known_hosts
-        echo "${{ secrets.SSH_PRIVATE_KEY }}" | ssh-add -
-        ssh -o ForwardAgent=yes farnswor@farnsworth.ch <<END
-          cd /home/farnswor/public_html/trnsprt.ch &&
-          git pull --rebase --stat &&
-          composer install --no-dev --no-interaction &&
-          chmod -R u+rwX,go+rX,go-w .
-        END
+        echo "${SSH_HOST_KEY}" >> ~/.ssh/known_hosts
+        ssh-add - <<< "${{ secrets.SSH_PRIVATE_KEY }}"
+        ssh "${SSH_USER}@${SSH_HOST}" "mkdir -p ${DEPLOY_PATH}"
+        cp .htaccess dist/
+        rsync --archive --compress --delete --verbose --human-readable dist/ "${SSH_USER}@${SSH_HOST}:${DEPLOY_PATH}"
