@@ -26,8 +26,8 @@ h1 a:focus {
     text-decoration: none;
 }
 
-.text-disabled {
-    color: #ddd;
+.occupancy {
+    height: 16px;
 }
 
 .journey-line {

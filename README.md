@@ -21,4 +21,4 @@ CI (`.github/workflows/build.yml`) uploads `dist/` and `.htaccess` to the Apache
 
 ## Icons
 
-The coach pictograms on the trip pages (`/t/...`) are the official SBB FPL timetable attribute icons (`sa-*`), used through the [`@sbb-esta/icons`](https://www.npmjs.com/package/@sbb-esta/icons) npm package (Apache-2.0), as published on https://digital.sbb.ch/en/foundation/assets/fpl/. Train formation data on those pages comes from the Train Formation Service of https://opentransportdata.swiss and is credited on the page itself.
+The coach pictograms on the trip pages (`/t/...`) are the official SBB FPL timetable attribute icons (`sa-*`, https://digital.sbb.ch/en/foundation/assets/fpl/) and the occupancy icons are SBB's `utilization-*` icons, both used through the [`@sbb-esta/icons`](https://www.npmjs.com/package/@sbb-esta/icons) npm package (Apache-2.0). Train formation data on those pages comes from the Train Formation Service of https://opentransportdata.swiss and is credited on the page itself.
