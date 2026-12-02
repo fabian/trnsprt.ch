@@ -20,7 +20,6 @@ export default function App() {
                 <Route path="/from/:from/at/:at" element={<ConnectionsPage />} />
                 <Route path="/from/:from" element={<ConnectionsPage />} />
                 <Route path="/s" element={<StationboardPage />} />
-                <Route path="/t" element={<TripPage />} />
                 <Route path="/t/:id" element={<TripPage />} />
                 <Route path="*" element={<NotFoundPage />} />
             </Routes>

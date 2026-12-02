@@ -16,7 +16,7 @@ and needs no key.
 
 - `src/api/transport.ts` — the only module that makes API requests
 - `src/agencyColors.ts` + `src/agency-colors.json` — line colors (generated, do not hand-edit)
-- `src/pages/` — routes: connections (`/`, `/to/.../from/.../at/...`), stationboard (`/s`), trip with its train formation (`/t/:id?date=`, `/t?number=&date=`)
+- `src/pages/` — routes: connections (`/`, `/to/.../from/.../at/...`), stationboard (`/s`), trip with its train formation (`/t/:id?date=`)
 - `src/lib/format.ts` — API date/duration formatting, always in Europe/Zurich wall time
 - `.htaccess` — deployed into the Apache docroot next to `dist/`; provides the SPA fallback for the pretty URLs
 - `.github/workflows/build.yml` — CI entry point

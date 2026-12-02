@@ -63,10 +63,7 @@ export function stationboard(
     return request<StationboardResponse>('stationboard', params, signal);
 }
 
-export function trip(
-    params: { id?: string; number?: string; date?: string },
-    signal?: AbortSignal,
-): Promise<TripResponse> {
+export function trip(params: { id: string; date?: string }, signal?: AbortSignal): Promise<TripResponse> {
     return request<TripResponse>('trip', params, signal);
 }
 
