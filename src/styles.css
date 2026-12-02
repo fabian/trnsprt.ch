@@ -157,10 +157,6 @@ th {
     opacity: 1;
 }
 
-input[type='date'].form-control {
-    line-height: 34px;
-}
-
 .btn {
     display: inline-block;
     padding: 6px 12px;
@@ -390,13 +386,22 @@ h1 a:focus {
     margin-bottom: 10px;
 }
 
-/* Safari gives datetime-local inputs their own intrinsic sizing; pin it to
-   match the other .form-control fields */
+input[type='date'].form-control,
 input[type='datetime-local'].form-control {
-    height: 34px;
+    -webkit-appearance: none;
+    appearance: none;
     min-height: 34px;
-    padding: 6px 12px;
     line-height: 1.42857143;
+}
+
+input[type='date']::-webkit-date-and-time-value,
+input[type='datetime-local']::-webkit-date-and-time-value {
+    text-align: left;
+}
+
+input[type='date']::-webkit-datetime-edit,
+input[type='datetime-local']::-webkit-datetime-edit {
+    margin-block: -2px;
 }
 
 .station-combobox {
