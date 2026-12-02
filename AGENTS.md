@@ -16,7 +16,7 @@ and needs no key.
 
 - `src/api/transport.ts` — the only module that makes API requests
 - `src/agencyColors.ts` + `src/agency-colors.json` — line colors (generated, do not hand-edit)
-- `src/pages/` — routes: connections (`/`, `/to/.../from/.../at/...`), stationboard (`/s`)
+- `src/pages/` — routes: connections (`/`, `/to/.../from/.../at/...`), stationboard (`/s`), trip with its train formation (`/t/:id?date=`, `/t?number=&date=`)
 - `src/lib/format.ts` — API date/duration formatting, always in Europe/Zurich wall time
 - `.htaccess` — deployed into the Apache docroot next to `dist/`; provides the SPA fallback for the pretty URLs
 - `.github/workflows/build.yml` — CI entry point
@@ -59,4 +59,6 @@ in a browser bundle is not secret.
 - TypeScript strict; build target `es2020` — browser support is set by the build target, not by TypeScript. Keep `es2020` deliberately: higher targets save almost no bytes but drop older mobile browsers
 - No SSR by design: connection URLs are shared and render client-side
 - New routes must keep working through the SPA fallback (`.htaccess` / `vite preview`)
+- Icons are SBB's own from `@sbb-esta/icons`, imported with `?url`
+- No explanatory code comments: code should speak for itself; put the reasoning in the commit message
 - Never commit secrets
