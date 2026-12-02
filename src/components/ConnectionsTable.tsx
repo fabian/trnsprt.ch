@@ -1,40 +1,13 @@
-import { Link } from 'react-router-dom';
-import type { Connection, Section, StopPoint } from '../api/types';
-import { formatDateTime, formatDuration, formatTime } from '../lib/format';
+import type { Connection, Section } from '../api/types';
+import { formatDuration, formatTime } from '../lib/format';
 import JourneyBadge from './JourneyBadge';
 import Occupancy from './Occupancy';
+import { Delay, LocationLink, Platform } from './Stop';
 
 interface ConnectionsTableProps {
     connections: Connection[];
     expanded: number | null;
     onToggle: (index: number) => void;
-}
-
-function Delay({ delay }: { delay: number | null }) {
-    if (!delay) return null;
-    return <span style={{ color: '#a20d0d' }}>+{delay}</span>;
-}
-
-function Platform({ point }: { point: StopPoint }) {
-    const prognosis = point.prognosis?.platform;
-    if (prognosis && prognosis !== point.platform) {
-        return <span style={{ color: '#a20d0d' }}>{prognosis}</span>;
-    }
-    return <>{point.platform}</>;
-}
-
-function LocationLink({ point, datetime }: { point: StopPoint; datetime: string | null }) {
-    const location = point.location ?? point.station;
-    if (!location) return null;
-    if (location.id) {
-        const dt = formatDateTime(datetime);
-        return (
-            <Link to={`/s?station=${encodeURIComponent(location.name)}${dt ? `&datetime=${encodeURIComponent(dt)}` : ''}`}>
-                {location.name}
-            </Link>
-        );
-    }
-    return <>{location.name}</>;
 }
 
 function SectionRows({ section, expanded }: { section: Section; expanded: boolean }) {
