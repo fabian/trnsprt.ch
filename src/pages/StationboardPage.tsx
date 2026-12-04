@@ -7,6 +7,7 @@ import ApiErrorMessage from '../components/ApiErrorMessage';
 import JourneyBadge from '../components/JourneyBadge';
 import Occupancy from '../components/Occupancy';
 import StationInput from '../components/StationInput';
+import { Delay, Platform } from '../components/Stop';
 import { formatTime } from '../lib/format';
 
 // mapbox-gl is heavy; load it only when a station map is actually shown
@@ -65,7 +66,7 @@ export default function StationboardPage() {
 
     return (
         <div className="row">
-            <div className="col-sm-5">
+            <div className="col-sm-5 form-query">
                 <form onSubmit={submit}>
                     <div className="row">
                         <div className="col-sm-6 station">
@@ -119,9 +120,7 @@ export default function StationboardPage() {
                                 <tr>
                                     <td>
                                         {formatTime(journey.stop.departure)}
-                                        {journey.stop.delay ? (
-                                            <span style={{ color: '#a20d0d' }}>+{journey.stop.delay}</span>
-                                        ) : null}
+                                        <Delay delay={journey.stop.delay} />
                                     </td>
                                     <td>
                                         {journey.to}
@@ -131,12 +130,7 @@ export default function StationboardPage() {
                                         </JourneyBadge>
                                     </td>
                                     <td>
-                                        {journey.stop.prognosis?.platform &&
-                                        journey.stop.prognosis.platform !== journey.stop.platform ? (
-                                            <span style={{ color: '#a20d0d' }}>{journey.stop.prognosis.platform}</span>
-                                        ) : (
-                                            journey.stop.platform
-                                        )}
+                                        <Platform point={journey.stop} />
                                         <br />
                                         <Occupancy level={journey.stop.prognosis?.capacity2nd} />
                                     </td>

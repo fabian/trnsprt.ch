@@ -4,13 +4,13 @@ import { formatDateTime } from '../lib/format';
 
 export function Delay({ delay }: { delay: number | null }) {
     if (!delay) return null;
-    return <span style={{ color: '#a20d0d' }}>+{delay}</span>;
+    return <span className="delay">+{delay}</span>;
 }
 
 export function Platform({ point }: { point: StopPoint }) {
     const prognosis = point.prognosis?.platform;
     if (prognosis && prognosis !== point.platform) {
-        return <span style={{ color: '#a20d0d' }}>{prognosis}</span>;
+        return <span className="text-danger">{prognosis}</span>;
     }
     return <>{point.platform}</>;
 }
