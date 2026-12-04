@@ -7,7 +7,7 @@ import ApiErrorMessage from '../components/ApiErrorMessage';
 import JourneyBadge from '../components/JourneyBadge';
 import Occupancy from '../components/Occupancy';
 import StationInput from '../components/StationInput';
-import { Delay, Platform } from '../components/Stop';
+import { Delay, Platform, stopId } from '../components/Stop';
 import { formatTime } from '../lib/format';
 
 // mapbox-gl is heavy; load it only when a station map is actually shown
@@ -125,7 +125,12 @@ export default function StationboardPage() {
                                     <td>
                                         {journey.to}
                                         <br />
-                                        <JourneyBadge bg={journey.bg} fg={journey.fg} trip={journey.trip}>
+                                        <JourneyBadge
+                                            bg={journey.bg}
+                                            fg={journey.fg}
+                                            trip={journey.trip}
+                                            from={stopId(journey.stop)}
+                                        >
                                             {journey.category} {journey.number}
                                         </JourneyBadge>
                                     </td>

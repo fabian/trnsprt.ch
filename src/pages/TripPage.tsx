@@ -1,14 +1,20 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { formation as fetchFormation, trip as fetchTrip } from '../api/transport';
-import type { FormationResponse, FormationStop, TripResponse } from '../api/types';
+import type { FormationResponse, FormationStop, StopPoint, TripResponse } from '../api/types';
 import { withJourneyColor } from '../agencyColors';
 import ApiErrorMessage from '../components/ApiErrorMessage';
 import { CoachStrip, FormationLegend, FormationStatus } from '../components/Formation';
 import JourneyBadge from '../components/JourneyBadge';
 import Occupancy from '../components/Occupancy';
-import { Delay, LocationLink, Platform } from '../components/Stop';
+import { Delay, LocationLink, Platform, stopId } from '../components/Stop';
 import { formatDate, formatDateTimeDisplay, formatTime, parseApiDate } from '../lib/format';
+
+function usedRange(stops: StopPoint[], from: string | null, to: string | null): [number, number] {
+    const first = Math.max(0, stops.findIndex((stop) => stopId(stop) === from));
+    const last = stops.findIndex((stop, i) => i >= first && stopId(stop) === to);
+    return [first, last >= 0 ? last : stops.length - 1];
+}
 
 export default function TripPage() {
     const location = useLocation();
@@ -105,11 +111,12 @@ function Trip() {
     }, [trip]);
 
     const stops = trip?.passList ?? [];
+    const [first, last] = usedRange(stops, searchParams.get('from'), searchParams.get('to'));
     const formationAvailable = formation?.status === 'available';
 
-    const firstFormation =
+    const boardingFormation =
         formationAvailable && stops.length > 0
-            ? formationByStation.get(stops[0].station?.id ?? stops[0].location?.id ?? '') ?? formation?.stops[0]
+            ? formationByStation.get(stopId(stops[first]) ?? '') ?? formation?.stops[0]
             : undefined;
 
     return (
@@ -134,10 +141,10 @@ function Trip() {
                             {trip.cancelled && <span className="text-danger"> · cancelled</span>}
                         </p>
                         {trip.cancelled && <p className="text-danger">This trip does not run.</p>}
-                        {firstFormation && (
+                        {boardingFormation && (
                             <div className="formation-top">
                                 <CoachStrip
-                                    stop={firstFormation}
+                                    stop={boardingFormation}
                                     stationNames={stationNames}
                                     fallbackDestination={trip.to}
                                     showSectors={false}
@@ -167,10 +174,15 @@ function Trip() {
                                             ? formationByStation.get(stop.station?.id ?? stop.location?.id ?? '')
                                             : undefined;
                                         const showFormation = !!fstop && expanded === i;
+                                        const outside = i < first || i > last;
                                         return (
                                             <Fragment key={i}>
                                                 <tr
-                                                    className={fstop ? 'expandable' : undefined}
+                                                    className={
+                                                        [fstop && 'expandable', outside && 'outside']
+                                                            .filter(Boolean)
+                                                            .join(' ') || undefined
+                                                    }
                                                     onClick={fstop ? () => toggle(i) : undefined}
                                                 >
                                                     <td>

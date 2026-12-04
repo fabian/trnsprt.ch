@@ -473,6 +473,10 @@ a.journey-line:focus {
     cursor: pointer;
 }
 
+.table.trip tr.outside > td {
+    opacity: 0.45;
+}
+
 .formation-top {
     margin: 5px 0 15px;
 }

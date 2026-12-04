@@ -2,7 +2,7 @@ import type { Connection, Section } from '../api/types';
 import { formatDuration, formatTime } from '../lib/format';
 import JourneyBadge from './JourneyBadge';
 import Occupancy from './Occupancy';
-import { Delay, LocationLink, Platform } from './Stop';
+import { Delay, LocationLink, Platform, stopId } from './Stop';
 
 interface ConnectionsTableProps {
     connections: Connection[];
@@ -28,7 +28,13 @@ function SectionRows({ section, expanded }: { section: Section; expanded: boolea
             </tr>
             <tr className="section" style={hidden}>
                 <td style={{ borderTop: 0, padding: '4px 8px' }}>
-                    <JourneyBadge bg={section.journey?.bg} fg={section.journey?.fg} trip={section.journey?.trip}>
+                    <JourneyBadge
+                        bg={section.journey?.bg}
+                        fg={section.journey?.fg}
+                        trip={section.journey?.trip}
+                        from={stopId(section.departure)}
+                        to={stopId(section.arrival)}
+                    >
                         {section.journey ? (
                             <>
                                 {section.journey.category} {section.journey.number}

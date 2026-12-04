@@ -2,6 +2,10 @@ import { Link } from 'react-router-dom';
 import type { StopPoint } from '../api/types';
 import { formatDateTime } from '../lib/format';
 
+export function stopId(point: StopPoint): string | undefined {
+    return (point.station ?? point.location)?.id;
+}
+
 export function Delay({ delay }: { delay: number | null }) {
     if (!delay) return null;
     return <span className="delay">+{delay}</span>;

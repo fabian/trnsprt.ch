@@ -7,17 +7,21 @@ export default function JourneyBadge({
     bg,
     fg,
     trip,
+    from,
+    to,
     children,
 }: {
     bg?: string;
     fg?: string;
     trip?: TripRef;
+    from?: string;
+    to?: string;
     children: ReactNode;
 }) {
     const style = { backgroundColor: bg || '#ddd', color: fg || '#555' };
     if (trip) {
         return (
-            <Link to={tripPath(trip)} className="journey-line" style={style}>
+            <Link to={tripPath(trip, from, to)} className="journey-line" style={style}>
                 {children}
             </Link>
         );
