@@ -24,6 +24,8 @@ and needs no key.
 
 ## Deployment
 
+Work directly on `main`: commit there, no feature branches.
+
 On push to `main` on the `origin` remote, CI
 runs `npm ci` + `npm run build`, then uploads `.htaccess` and `dist/` via
 rsync/SSH (`SSH_PRIVATE_KEY` secret, host farnsworth.ch) into the Apache
