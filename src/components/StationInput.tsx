@@ -16,9 +16,12 @@ export default function StationInput({ name, value, placeholder, tabIndex, autoF
     const [active, setActive] = useState(0);
     const [focused, setFocused] = useState(false);
     const abortRef = useRef<AbortController | null>(null);
+    const chosenRef = useRef<string | null>(null);
 
     useEffect(() => {
-        if (!focused || value.length < 2) {
+        const chosen = value === chosenRef.current;
+        if (!chosen) chosenRef.current = null;
+        if (!focused || value.length < 2 || chosen) {
             abortRef.current?.abort();
             setSuggestions([]);
             setOpen(false);
@@ -49,6 +52,7 @@ export default function StationInput({ name, value, placeholder, tabIndex, autoF
     }, [value, focused]);
 
     const choose = (suggestion: string) => {
+        chosenRef.current = suggestion;
         onChange(suggestion);
         setOpen(false);
         setSuggestions([]);
