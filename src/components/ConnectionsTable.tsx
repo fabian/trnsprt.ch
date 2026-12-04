@@ -16,8 +16,10 @@ function SectionRows({ section, expanded }: { section: Section; expanded: boolea
         <>
             <tr className="section" style={hidden}>
                 <td rowSpan={2}>
-                    {formatTime(section.departure.departure)}
-                    <Delay delay={section.departure.delay} />
+                    <span className="departure">
+                        {formatTime(section.departure.departure)}
+                        <Delay delay={section.departure.delay} />
+                    </span>
                 </td>
                 <td>
                     <LocationLink point={section.departure} datetime={section.departure.departure} />
@@ -50,8 +52,10 @@ function SectionRows({ section, expanded }: { section: Section; expanded: boolea
             </tr>
             <tr className="section" style={hidden}>
                 <td style={{ borderTop: 0 }}>
-                    {formatTime(section.arrival.arrival)}
-                    <Delay delay={section.arrival.delay} />
+                    <span className="arrival">
+                        {formatTime(section.arrival.arrival)}
+                        <Delay delay={section.arrival.delay} />
+                    </span>
                 </td>
                 <td style={{ borderTop: 0 }}>
                     <LocationLink point={section.arrival} datetime={section.arrival.arrival} />
@@ -93,11 +97,15 @@ export default function ConnectionsTable({ connections, expanded, onToggle }: Co
                             onClick={() => onToggle(c)}
                         >
                             <td>
-                                {formatTime(connection.from.departure)}
-                                <Delay delay={connection.from.delay} />
+                                <span className="departure">
+                                    {formatTime(connection.from.departure)}
+                                    <Delay delay={connection.from.delay} />
+                                </span>
                                 <br />
-                                {formatTime(connection.to.arrival)}
-                                <Delay delay={connection.to.delay} />
+                                <span className="arrival">
+                                    {formatTime(connection.to.arrival)}
+                                    <Delay delay={connection.to.delay} />
+                                </span>
                             </td>
                             <td>
                                 {formatDuration(connection.duration)}

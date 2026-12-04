@@ -153,8 +153,12 @@ th {
     border-bottom: 1px solid var(--border-strong);
 }
 
-.table.connections > tbody > tr > td:first-child {
+.table .departure {
     font-weight: 500;
+}
+
+.table .arrival {
+    font-weight: 400;
 }
 
 .form-group {

@@ -119,8 +119,10 @@ export default function StationboardPage() {
                             <tbody key={i}>
                                 <tr>
                                     <td>
-                                        {formatTime(journey.stop.departure)}
-                                        <Delay delay={journey.stop.delay} />
+                                        <span className="departure">
+                                            {formatTime(journey.stop.departure)}
+                                            <Delay delay={journey.stop.delay} />
+                                        </span>
                                     </td>
                                     <td>
                                         {journey.to}

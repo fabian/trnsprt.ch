@@ -187,13 +187,18 @@ function Trip() {
                                                 >
                                                     <td>
                                                         {stop.arrival && (
-                                                            <>
+                                                            <span className="arrival">
                                                                 {formatTime(stop.arrival)}
-                                                                <br />
-                                                            </>
+                                                                {!stop.departure && <Delay delay={stop.delay} />}
+                                                            </span>
                                                         )}
-                                                        {formatTime(stop.departure)}
-                                                        <Delay delay={stop.delay} />
+                                                        {stop.arrival && stop.departure && <br />}
+                                                        {stop.departure && (
+                                                            <span className="departure">
+                                                                {formatTime(stop.departure)}
+                                                                <Delay delay={stop.delay} />
+                                                            </span>
+                                                        )}
                                                     </td>
                                                     <td>
                                                         <LocationLink
