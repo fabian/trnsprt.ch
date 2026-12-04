@@ -26,6 +26,24 @@ function connectionsPath(to: string, from: string, at: string, extra?: Record<st
     );
 }
 
+function fnv1a(text: string): number {
+    let hash = 0x811c9dc5;
+    for (let i = 0; i < text.length; i++) {
+        hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
+    }
+    return hash >>> 0;
+}
+
+function connectionKey(connection: Connection): string {
+    const trips = connection.sections.flatMap((section) => (section.journey?.trip ? [section.journey.trip.id] : []));
+    return trips.length > 0 ? fnv1a(trips.join(' ')).toString(36) : 'walk';
+}
+
+function expandedConnection(connections: Connection[], key: string | null): number | null {
+    const index = connections.findIndex((connection) => connectionKey(connection) === key);
+    return index >= 0 ? index + 1 : null;
+}
+
 export default function ConnectionsPage() {
     const params = useParams();
     const [searchParams, setSearchParams] = useSearchParams();
@@ -36,8 +54,6 @@ export default function ConnectionsPage() {
     const at = params.at ?? searchParams.get('datetime') ?? '';
     const pageParam = Number(searchParams.get('page') ?? '0');
     const page = Number.isNaN(pageParam) ? 0 : pageParam;
-    const cParam = searchParams.get('c');
-    const expanded = cParam !== null ? Number(cParam) : null;
     const isArrivalTime = searchParams.get('isArrivalTime');
 
     const [fromInput, setFromInput] = useState(from);
@@ -115,6 +131,7 @@ export default function ConnectionsPage() {
             })),
         [data],
     );
+    const expanded = expandedConnection(connections, searchParams.get('k'));
 
     const fromName = data?.from?.name ?? from;
     const toName = data?.to?.name ?? to;
@@ -141,9 +158,9 @@ export default function ConnectionsPage() {
             (prev) => {
                 const next = new URLSearchParams(prev);
                 if (expanded === index) {
-                    next.delete('c');
+                    next.delete('k');
                 } else {
-                    next.set('c', String(index));
+                    next.set('k', connectionKey(connections[index - 1]));
                 }
                 return next;
             },
